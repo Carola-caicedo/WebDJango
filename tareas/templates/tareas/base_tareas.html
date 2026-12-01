@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Gestión de Tareas{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tareas/tareas.css' %}">
+</head>
+
+<body class="tareas-body">
+    <header class="topbar">
+        <a href="{% url 'tarea_lista' %}" class="topbar-brand">Gestor de Tareas</a>
+
+        <nav class="topbar-nav">
+            <a href="{% url 'home' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'tarea_lista' %}" class="nav-link {% if request.resolver_match.url_name == 'tarea_lista' %}active{% endif %}">Mis tareas</a>
+            <a href="{% url 'tarea_calendario' %}" class="nav-link {% if request.resolver_match.url_name == 'tarea_calendario' %}active{% endif %}">Calendario</a>
+            <a href="{% url 'tarea_crear' %}" class="btn btn-primary btn-sm">+ Nueva tarea</a>
+        </nav>
+
+        <div class="topbar-user">
+            <span>{{ request.user.first_name|default:request.user.email }}</span>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-secondary btn-sm">Cerrar sesión</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container">
+        {% for message in messages %}
+        <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+
+</html>

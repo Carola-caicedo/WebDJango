@@ -1,0 +1,86 @@
+{% extends 'tareas/base_tareas.html' %}
+
+{% block title %}Mis Tareas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Mis Tareas</h1>
+    <div class="header-actions">
+        <a href="{% url 'tarea_calendario' %}" class="btn btn-secondary">Ver en calendario</a>
+        <a href="{% url 'tarea_crear' %}" class="btn btn-primary">+ Crear tarea</a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total</div>
+        <div class="stat-value">{{ resumen.total }}</div>
+    </div>
+    <div class="stat-card pendiente">
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-value">{{ resumen.pendientes }}</div>
+    </div>
+    <div class="stat-card en_progreso">
+        <div class="stat-label">En progreso</div>
+        <div class="stat-value">{{ resumen.en_progreso }}</div>
+    </div>
+    <div class="stat-card completada">
+        <div class="stat-label">Completadas</div>
+        <div class="stat-value">{{ resumen.completadas }}</div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="filter-bar">
+        <a href="{% url 'tarea_lista' %}" class="filter-pill {% if not estado_filtro %}active{% endif %}">Todas</a>
+        {% for codigo, etiqueta in estados %}
+        <a href="{% url 'tarea_lista' %}?estado={{ codigo }}" class="filter-pill {% if estado_filtro == codigo %}active{% endif %}">
+            {{ etiqueta }}
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if tareas %}
+    <div class="table-wrap">
+        <table class="tasks-table">
+            <thead>
+                <tr>
+                    <th>Tarea</th>
+                    <th>Fecha inicio</th>
+                    <th>Fecha fin</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tarea in tareas %}
+                <tr>
+                    <td>
+                        <a href="{% url 'tarea_detalle' tarea.pk %}" class="task-title-link">{{ tarea.nombre }}</a>
+                        <div class="task-desc-preview">{{ tarea.descripcion|truncatechars:80 }}</div>
+                    </td>
+                    <td>{{ tarea.fecha_inicio|date:"d/m/Y" }}</td>
+                    <td>{{ tarea.fecha_fin|date:"d/m/Y" }}</td>
+                    <td>
+                        <span class="badge badge-{{ tarea.estado }}">{{ tarea.get_estado_display }}</span>
+                    </td>
+                    <td>
+                        <div class="actions-cell">
+                            <a href="{% url 'tarea_detalle' tarea.pk %}" class="btn btn-secondary btn-sm">Ver</a>
+                            <a href="{% url 'tarea_editar' tarea.pk %}" class="btn btn-primary btn-sm">Editar</a>
+                            <a href="{% url 'tarea_eliminar' tarea.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No tienes tareas registradas{% if estado_filtro %} con este estado{% endif %}.</p>
+        <a href="{% url 'tarea_crear' %}" class="btn btn-primary">Crear tu primera tarea</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

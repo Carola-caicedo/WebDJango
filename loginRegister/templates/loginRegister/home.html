@@ -8,8 +8,17 @@
     Has iniciado sesión como: <strong>{{ request.user.first_name|default:request.user.email }}</strong>
 </p>
 
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+    <a href="{% url 'tarea_lista' %}" style="display: block; text-align: center; padding: 11px; border-radius: 6px; background: #2563eb; color: #fff; text-decoration: none; font-size: 1rem;">
+        Gestionar mis tareas
+    </a>
+    <a href="{% url 'tarea_calendario' %}" style="display: block; text-align: center; padding: 11px; border-radius: 6px; background: #0f766e; color: #fff; text-decoration: none; font-size: 1rem;">
+        Ver calendario de tareas
+    </a>
+</div>
+
 <form method="post" action="{% url 'logout' %}">
     {% csrf_token %}
-    <button type="submit">Cerrar sesión</button>
+    <button type="submit" style="background: #6b7280;">Cerrar sesión</button>
 </form>
 {% endblock %}

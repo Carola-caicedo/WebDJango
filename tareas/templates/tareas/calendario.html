@@ -1,0 +1,52 @@
+{% extends 'tareas/base_tareas.html' %}
+
+{% block title %}Calendario de Tareas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Calendario de Tareas</h1>
+    <div class="header-actions">
+        <a href="{% url 'tarea_lista' %}" class="btn btn-secondary">Ver listado</a>
+        <a href="{% url 'tarea_crear' %}" class="btn btn-primary">+ Crear tarea</a>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="calendar-header">
+        <h2 class="calendar-title">{{ nombre_mes }} {{ anio }}</h2>
+        <div class="calendar-nav">
+            <a href="{% url 'tarea_calendario' %}?anio={{ anio_ant }}&mes={{ mes_ant }}" class="btn btn-secondary btn-sm">&larr; Anterior</a>
+            <a href="{% url 'tarea_calendario' %}" class="btn btn-secondary btn-sm">Hoy</a>
+            <a href="{% url 'tarea_calendario' %}?anio={{ anio_sig }}&mes={{ mes_sig }}" class="btn btn-secondary btn-sm">Siguiente &rarr;</a>
+        </div>
+    </div>
+
+    <div class="calendar-grid">
+        {% for dia_nombre in dias_semana %}
+        <div class="calendar-weekday">{{ dia_nombre }}</div>
+        {% endfor %}
+
+        {% for semana in semanas %}
+            {% for celda in semana %}
+            <div class="calendar-day {% if not celda.es_mes_actual %}other-month{% endif %} {% if celda.es_hoy %}today{% endif %}" data-date="{{ celda.fecha|date:'Y-m-d' }}">
+                <div class="day-top">
+                    <span class="day-number">{{ celda.fecha.day }}</span>
+                    <a href="{% url 'tarea_crear' %}?fecha={{ celda.fecha|date:'Y-m-d' }}" class="day-add-btn" title="Crear tarea el {{ celda.fecha|date:'d/m/Y' }}">+</a>
+                </div>
+                {% for tarea in celda.tareas %}
+                <a href="{% url 'tarea_detalle' tarea.pk %}" class="cal-task-chip cal-task-{{ tarea.estado }}" title="{{ tarea.nombre }} ({{ tarea.fecha_inicio|date:'d/m/Y' }} - {{ tarea.fecha_fin|date:'d/m/Y' }})">
+                    {{ tarea.nombre }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    <div class="calendar-legend">
+        <span><span class="badge badge-pendiente">Pendiente</span></span>
+        <span><span class="badge badge-en_progreso">En progreso</span></span>
+        <span><span class="badge badge-completada">Completada</span></span>
+    </div>
+</div>
+{% endblock %}
