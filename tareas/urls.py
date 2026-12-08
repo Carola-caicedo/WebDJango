@@ -8,4 +8,5 @@ urlpatterns = [
     path('<int:pk>/', views.detalle_tarea_view, name='tarea_detalle'),
     path('<int:pk>/editar/', views.editar_tarea_view, name='tarea_editar'),
     path('<int:pk>/eliminar/', views.eliminar_tarea_view, name='tarea_eliminar'),
+    path('admin-tareas/', views.admin_task_list, name='admin_task_list'),
 ]

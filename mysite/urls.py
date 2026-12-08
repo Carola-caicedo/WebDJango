@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('cobertura/', RedirectView.as_view(url='/static/htmlcov/index.html', permanent=False), name='cobertura_html'),
     path('tareas/', include('tareas.urls')),
     path('', include('loginRegister.urls')),
 ]

@@ -1,0 +1,51 @@
+{% extends 'tareas/base_tareas.html' %}
+
+{% block title %}Listado administrativo de tareas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Listado administrativo de tareas</h1>
+    <div class="header-actions">
+        <a href="{% url 'tarea_lista' %}" class="btn btn-secondary">Mis tareas</a>
+        <a href="{% url 'tarea_calendario' %}" class="btn btn-secondary">Calendario</a>
+    </div>
+</div>
+
+<div class="panel">
+    {% if tareas %}
+    <div class="table-wrap">
+        <table class="tasks-table">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Tarea</th>
+                    <th>Fecha inicio</th>
+                    <th>Fecha fin</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tarea in tareas %}
+                <tr>
+                    <td>{{ tarea.usuario.email|default:tarea.usuario.username }}</td>
+                    <td>
+                        <strong>{{ tarea.nombre }}</strong>
+                        <div class="task-desc-preview">{{ tarea.descripcion|truncatechars:80 }}</div>
+                    </td>
+                    <td>{{ tarea.fecha_inicio|date:"d/m/Y" }}</td>
+                    <td>{{ tarea.fecha_fin|date:"d/m/Y" }}</td>
+                    <td>
+                        <span class="badge badge-{{ tarea.estado }}">{{ tarea.get_estado_display }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No hay tareas registradas en el sistema.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

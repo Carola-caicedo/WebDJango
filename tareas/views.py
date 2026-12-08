@@ -3,6 +3,7 @@ from datetime import date
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
@@ -191,3 +192,12 @@ def eliminar_tarea_view(request, pk):
         return redirect('tarea_lista')
 
     return render(request, 'tareas/confirmar_eliminar.html', {'tarea': tarea})
+
+
+@never_cache
+@login_required
+def admin_task_list(request):
+    if not request.user.is_staff:
+        raise PermissionDenied
+    tareas = Tarea.objects.select_related('usuario').all()
+    return render(request, 'tareas/admin_lista.html', {'tareas': tareas})

@@ -4,9 +4,9 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from .forms import TareaForm
-from .models import Tarea
-from .task_rules import son_fechas_validas, tarea_en_fecha
+from tareas.forms import TareaForm
+from tareas.models import Tarea
+from tareas.task_rules import son_fechas_validas, tarea_en_fecha
 
 User = get_user_model()
 
