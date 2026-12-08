@@ -17,6 +17,7 @@
             <a href="{% url 'home' %}" class="nav-link">Inicio</a>
             <a href="{% url 'tarea_lista' %}" class="nav-link {% if request.resolver_match.url_name == 'tarea_lista' %}active{% endif %}">Mis tareas</a>
             <a href="{% url 'tarea_calendario' %}" class="nav-link {% if request.resolver_match.url_name == 'tarea_calendario' %}active{% endif %}">Calendario</a>
+            <a href="{% url 'cobertura_html' %}" target="_blank" rel="noopener" class="nav-link">Cobertura HTML</a>
             <a href="{% url 'tarea_crear' %}" class="btn btn-primary btn-sm">+ Nueva tarea</a>
         </nav>
 
